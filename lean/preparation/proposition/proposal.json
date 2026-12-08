@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p,q\\in\\mathbb N$ with $p\\ge q$, and let $\\mathbf a=(a_1,\\ldots,a_p)$ and $\\mathbf b=(b_1,\\ldots,b_q)$ have strictly positive real entries.",
+      "id": "positive-parameter-vectors",
+      "lean_fragment": "  ∀ (p q : ℕ) (a : Fin p → ℝ) (b : Fin q → ℝ),\n    q ≤ p → (∀ i, 0 < a i) → (∀ j, 0 < b j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $e_k$ for the elementary symmetric polynomial of degree $k$ in the entries of a vector, with $e_0=1$. Assume condition (12):\n$$\n\\frac{e_p(\\mathbf a)}{e_q(\\mathbf b)}\\le\n\\frac{e_{p-1}(\\mathbf a)}{e_{q-1}(\\mathbf b)}\\le\\cdots\\le\n\\frac{e_{p-q+1}(\\mathbf a)}{e_1(\\mathbf b)}\\le e_{p-q}(\\mathbf a).\n$$",
+      "id": "elementary-symmetric-chain",
+      "lean_fragment": "  ∀ j : ℕ, j < q →\n    esymm a (p - j) / esymm b (q - j) ≤\n      esymm a (p - j - 1) / esymm b (q - j - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $t\\ge 1$, define the function in (10) by its convergent real series\n$$\nf(t;x)=\\sum_{n=0}^{\\infty}\\frac{\\prod_{i=1}^p\\Gamma(a_i+t+n)}{\\prod_{j=1}^q\\Gamma(b_j+t+n)}\\frac{x^n}{n!}.\n$$",
+      "id": "actual-gamma-series-values",
+      "lean_fragment": "  HasSum (term a b t x) u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $\\mu\\ge1$, $\\alpha,\\beta\\ge0$ and real $x\\ge0$ at which all four series at $t=\\mu,\\mu+\\alpha,\\mu+\\beta,\\mu+\\alpha+\\beta$ converge, prove the nonpositive function Turánian inequality from (9):\n$$\n\\Delta_f(\\alpha,\\beta;x)=f(\\mu+\\alpha;x)f(\\mu+\\beta;x)-f(\\mu;x)f(\\mu+\\alpha+\\beta;x)\\le0.\n$$",
+      "id": "real-shifts-and-nonpositive-function",
+      "lean_fragment": "    ∀ μ α β x : ℝ, 1 ≤ μ → 0 ≤ α → 0 ≤ β → 0 ≤ x →\n      ∀ u₀ uα uβ uαβ : ℝ,\n        KKConjectureOneNonpositive.hasValue a b μ x u₀ →\n        KKConjectureOneNonpositive.hasValue a b (μ + α) x uα →\n        KKConjectureOneNonpositive.hasValue a b (μ + β) x uβ →\n        KKConjectureOneNonpositive.hasValue a b (μ + α + β) x uαβ →\n        uα * uβ - u₀ * uαβ ≤ 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0559974414dac57cbae7cc3c7574ef3c21a6bd20",
+  "reading": {
+    "en": {
+      "contribution": "This target states the p≥q, condition (12) nonpositive function inequality on the common domain of four actual real sums.",
+      "credit": "S. I. Kalmykov and D. B. Karp, arXiv:1611.06724v1 (21 November 2016), §3, Conjecture 1, p. 6, and the second function clause of Theorem 3, p. 5. The authors proved the integer-shift inequality and established sufficient Müntz conditions in Theorem 2 and Example 3.",
+      "motivation": "Conjecture 1 asks whether the integer-shift Turánian inequalities extend to all nonnegative real shifts once μ≥1.",
+      "statement": "Let $p,q\\in\\mathbb N$ with $p\\ge q$, and let $\\mathbf a=(a_1,\\ldots,a_p)$ and $\\mathbf b=(b_1,\\ldots,b_q)$ have strictly positive real entries. Write $e_k$ for the elementary symmetric polynomial of degree $k$ in the entries of a vector, with $e_0=1$. Assume condition (12):\n$$\n\\frac{e_p(\\mathbf a)}{e_q(\\mathbf b)}\\le\n\\frac{e_{p-1}(\\mathbf a)}{e_{q-1}(\\mathbf b)}\\le\\cdots\\le\n\\frac{e_{p-q+1}(\\mathbf a)}{e_1(\\mathbf b)}\\le e_{p-q}(\\mathbf a).\n$$\nFor $t\\ge 1$, define the function in (10) by its convergent real series\n$$\nf(t;x)=\\sum_{n=0}^{\\infty}\\frac{\\prod_{i=1}^p\\Gamma(a_i+t+n)}{\\prod_{j=1}^q\\Gamma(b_j+t+n)}\\frac{x^n}{n!}.\n$$\nFor every $\\mu\\ge1$, $\\alpha,\\beta\\ge0$ and real $x\\ge0$ at which all four series at $t=\\mu,\\mu+\\alpha,\\mu+\\beta,\\mu+\\alpha+\\beta$ converge, prove the nonpositive function Turánian inequality from (9):\n$$\n\\Delta_f(\\alpha,\\beta;x)=f(\\mu+\\alpha;x)f(\\mu+\\beta;x)-f(\\mu;x)f(\\mu+\\alpha+\\beta;x)\\le0.\n$$\nThis is the function conclusion of the second branch of Theorem 3, extended to real shifts by Conjecture 1.",
+      "title": "Kalmykov–Karp Conjecture 1: Nonpositive Function Turánian for p ≥ q"
+    },
+    "zh": {
+      "contribution": "冻结目标刻画 p≥q、条件 (12) 下四个实级数和共同存在时的函数 Turánian 非正性。",
+      "credit": "S. I. Kalmykov 和 D. B. Karp 在 2016 年 11 月 21 日的 arXiv:1611.06724v1 §3 第 6 页提出猜想 1。定理 3 给出整数平移情形，定理 2 和例 3 给出额外 Müntz 条件下的充分条件。",
+      "motivation": "猜想 1 询问 μ≥1 时，整数平移的 Turánian 不等式能否推广到任意非负实数平移。",
+      "statement": "设 $p,q\\in\\mathbb N$ 且 $p\\ge q$，向量 $\\mathbf a=(a_1,\\ldots,a_p)$ 和 $\\mathbf b=(b_1,\\ldots,b_q)$ 的分量均为严格正实数。记 $e_k$ 为向量分量的 $k$ 次基本对称多项式，约定 $e_0=1$。假设满足条件 (12)：\n$$\n\\frac{e_p(\\mathbf a)}{e_q(\\mathbf b)}\\le\n\\frac{e_{p-1}(\\mathbf a)}{e_{q-1}(\\mathbf b)}\\le\\cdots\\le\n\\frac{e_{p-q+1}(\\mathbf a)}{e_1(\\mathbf b)}\\le e_{p-q}(\\mathbf a).\n$$\n对 $t\\ge1$，以收敛的实级数定义式 (10) 的函数\n$$\nf(t;x)=\\sum_{n=0}^{\\infty}\\frac{\\prod_{i=1}^p\\Gamma(a_i+t+n)}{\\prod_{j=1}^q\\Gamma(b_j+t+n)}\\frac{x^n}{n!}.\n$$\n对任意 $\\mu\\ge1$、$\\alpha,\\beta\\ge0$，以及使 $t=\\mu,\\mu+\\alpha,\\mu+\\beta,\\mu+\\alpha+\\beta$ 四个级数均收敛的实数 $x\\ge0$，证明式 (9) 的非正函数 Turánian 不等式\n$$\n\\Delta_f(\\alpha,\\beta;x)=f(\\mu+\\alpha;x)f(\\mu+\\beta;x)-f(\\mu;x)f(\\mu+\\alpha+\\beta;x)\\le0.\n$$\n这是定理 3 第二分支的函数结论在猜想 1 中对实数平移量的推广。",
+      "title": "Kalmykov–Karp 猜想 1：p≥q 时的非正函数 Turánian"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-100546-247D-KalmykovKarpNonpositiveFunctionTuranian",
+  "review_scope": {
+    "boundary_cases": "At x=0 the Gamma product ratio remains. If α=0 or β=0, the Turánian is zero. At p=q=0 all four values equal exp x.",
+    "correspondence": {
+      "conclusion": "The function Turánian is nonpositive.",
+      "correspondence": "The four HasSum witnesses evaluate equation (10) at exactly the four shifts in equation (9). The multiset definition of e retains repeated entries and the j-index covers every consecutive comparison in (12).",
+      "definitions": "Equations (9) and (10) give the four-factor Turánian and its real Gamma series. Lemma 3 gives the elementary symmetric chain (12).",
+      "hypotheses": "Positive entries, p≥q, condition (12), μ≥1, α,β≥0, and x≥0 in the common convergence domain.",
+      "reviewer": "site-review-r3MxSz6B2aJDuoAmMdgX55DVbubtsUnfeMUv--9c2aw",
+      "scope": "Conjecture 1, Theorem 3’s second function clause. The formal coefficient and condition (13) clauses are distinct. The real convergence interpretation is explicit in the frozen source.",
+      "source_statement": "S. I. Kalmykov and D. B. Karp, arXiv:1611.06724v1 (21 November 2016), §3, Conjecture 1, p. 6, and the second function clause of Theorem 3, p. 5."
+    },
+    "dependencies": "Kalmykov–Karp (9)–(12), §1, Theorem 3 and Conjecture 1. Mathlib Gamma, elementary symmetric sums and HasSum.",
+    "domains": "Lengths are naturals, parameters and shifts are real, and all four series converge at the chosen x. For p=q+1 the finite x=1 endpoint is included precisely when Σb−Σa>μ+α+β.",
+    "nonvacuity": "Take a=(1,1), b=(6), μ=1, α=β=1/2 and x=1. The chain reads 1/6 ≤ 2, and the common convergence condition is 4 > 2.",
+    "preparer": "site-publication-0559974414dac57cbae7cc3c7574ef3c21a6bd20",
+    "reviewer": "site-review-r3MxSz6B2aJDuoAmMdgX55DVbubtsUnfeMUv--9c2aw",
+    "source_sha256": "9dfefd514cceda4ac00ed8ab838da28846d6c404fe341ef61f6930def8fbc17e",
+    "target_digest": "84aa6d5756447687ead6753acb08e75ae4dc3ff9dcb1c83e0befb4f0fcd594af"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. I. Kalmykov",
+      "D. B. Karp"
+    ],
+    "locator": "arXiv:1611.06724v1, §3, Conjecture 1 (p. 6), Theorem 3 second paragraph (p. 5), function clause under p≥q and (12); equations (9)–(10); §1 (p. 1).",
+    "path": "README.md",
+    "prior_credit": "Kalmykov and Karp proved the integer-shift inequality in Theorem 3 and cited the stronger Müntz-polynomial sufficient condition in Example 3. TrureTuring's FunctionResult.result at 319003fd4fb142c40fd66dcc33ac1295944461b1 refutes the p≤q nonnegative function conclusion under (13) using p=1 and q=12. The complete real-shift nonpositive function target under (12) has no matching solution located in the fixed upstream and catalog audit.",
+    "revision": "0559974414dac57cbae7cc3c7574ef3c21a6bd20",
+    "sha256": "9dfefd514cceda4ac00ed8ab838da28846d6c404fe341ef61f6930def8fbc17e"
+  },
+  "source_digest": "9dfefd514cceda4ac00ed8ab838da28846d6c404fe341ef61f6930def8fbc17e",
+  "sources": {
+    "README.md": {
+      "sha256": "9dfefd514cceda4ac00ed8ab838da28846d6c404fe341ef61f6930def8fbc17e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Gamma.Basic\nimport Mathlib.RingTheory.MvPolynomial.Symmetric.Defs\nimport Mathlib.Topology.Algebra.InfiniteSum.Real\n\nopen scoped BigOperators\n\n/-- Elementary symmetric function of a vector, retaining repeated entries. -/\ndef KKConjectureOneNonpositive.esymm {p : ℕ} (a : Fin p → ℝ) (k : ℕ) : ℝ :=\n  ((Finset.univ : Finset (Fin p)).val.map a).esymm k\n\n/-- Consecutive inequalities in (12), including the last ratio with e₀ = 1. -/\ndef KKConjectureOneNonpositive.cond12 {p q : ℕ}\n    (a : Fin p → ℝ) (b : Fin q → ℝ) : Prop :=\n  ∀ j : ℕ, j < q →\n    esymm a (p - j) / esymm b (q - j) ≤\n      esymm a (p - j - 1) / esymm b (q - j - 1)\n\n/-- The nth summand of (10), with every parameter shifted by t. -/\nnoncomputable def KKConjectureOneNonpositive.term {p q : ℕ}\n    (a : Fin p → ℝ) (b : Fin q → ℝ) (t x : ℝ) (n : ℕ) : ℝ :=\n  ((∏ i, Real.Gamma (a i + (t + n))) /\n    (∏ j, Real.Gamma (b j + (t + n)))) * x ^ n / (n.factorial : ℝ)\n\n/-- Equation (10) has the real series sum u. -/\ndef KKConjectureOneNonpositive.hasValue {p q : ℕ}\n    (a : Fin p → ℝ) (b : Fin q → ℝ) (t x u : ℝ) : Prop :=\n  HasSum (term a b t x) u\n\n/-- Conjecture 1, the nonpositive function clause of Theorem 3,\non the common finite-series-sum domain of all four factors of (9). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p q : ℕ) (a : Fin p → ℝ) (b : Fin q → ℝ),\n    q ≤ p → (∀ i, 0 < a i) → (∀ j, 0 < b j) →\n    KKConjectureOneNonpositive.cond12 a b →\n    ∀ μ α β x : ℝ, 1 ≤ μ → 0 ≤ α → 0 ≤ β → 0 ≤ x →\n      ∀ u₀ uα uβ uαβ : ℝ,\n        KKConjectureOneNonpositive.hasValue a b μ x u₀ →\n        KKConjectureOneNonpositive.hasValue a b (μ + α) x uα →\n        KKConjectureOneNonpositive.hasValue a b (μ + β) x uβ →\n        KKConjectureOneNonpositive.hasValue a b (μ + α + β) x uαβ →\n        uα * uβ - u₀ * uαβ ≤ 0\n",
+    "state": "preparing",
+    "target_digest": "84aa6d5756447687ead6753acb08e75ae4dc3ff9dcb1c83e0befb4f0fcd594af"
+  },
+  "target_id": "proposition"
+}
