@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equal lengths and an empty denominator are allowed. If both lengths are zero, f is exp x for every shift, and equality follows.",
+      "clause": "positive-parameter-vectors",
+      "conclusion": "The function inequality is universally quantified over these vectors subject to (12).",
+      "definitions": "Finite functions encode the paper’s vectors. Gamma products count all indexed entries.",
+      "dependencies": "The vector convention in §1 and the positive parameters preceding (11) in §3.",
+      "hypotheses": "The numerator has at least as many entries as the denominator. Every entry is strictly positive.",
+      "nonvacuity": "Take a=(1,1), b=(6), μ=1, α=β=1/2 and x=1. The chain reads 1/6 ≤ 2, and the common convergence condition is 4 > 2.",
+      "quantifiers": "Every pair of lengths and every real vector of each length.",
+      "scope_and_credit": "This uses the second branch of Kalmykov and Karp’s Theorem 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition is vacuous for q=0. The last denominator in the nonempty chain is e₀=1.",
+      "clause": "elementary-symmetric-chain",
+      "conclusion": "The comparisons form the chain (12), ending in e_(p−q)(a).",
+      "definitions": "The multiset is obtained by mapping all indices to entries. Elementary symmetric sums therefore retain multiplicities and e₀=1.",
+      "dependencies": "Lemma 3, equation (12), and Mathlib Multiset.esymm and Finset.esymm_map_val.",
+      "hypotheses": "With q ≤ p and j < q the displayed natural subtractions are ordinary nonnegative degree subtractions. Positive b gives positive denominators at every degree used.",
+      "nonvacuity": "Take a=(1,1), b=(6), μ=1, α=β=1/2 and x=1. The chain reads 1/6 ≤ 2, and the common convergence condition is 4 > 2.",
+      "quantifiers": "Exactly one comparison for each j with 0 ≤ j < q.",
+      "scope_and_credit": "Condition (12) is the one in Kalmykov and Karp’s second branch. Condition (13) is used in the first branch.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All x≥0 are in domain for p=q. For p=q+1 the domain is 0≤x<1 plus x=1 exactly when Σb−Σa>μ+α+β. For p≥q+2 only x=0 is in domain.",
+      "clause": "actual-gamma-series-values",
+      "conclusion": "These sums are precisely the four factors in equation (9) using equation (10).",
+      "definitions": "Each term is the ratio of complete Gamma products at aᵢ+t+n and bⱼ+t+n, times xⁿ/n factorial. HasSum binds the unique actual real sum.",
+      "dependencies": "Equations (9) and (10), §1’s convergence/continuation convention, Gamma recurrence and ratio asymptotics.",
+      "hypotheses": "Each of the four series has an actual sum at the same real x≥0. The shifts t are at least one.",
+      "nonvacuity": "Take a=(1,1), b=(6), μ=1, α=β=1/2 and x=1. The chain reads 1/6 ≤ 2, and the common convergence condition is 4 > 2.",
+      "quantifiers": "At a fixed x the conclusion uses the values at t=μ, μ+α, μ+β and μ+α+β.",
+      "scope_and_credit": "The paper prints x≥0 and its continuation convention avoids [1,∞). The frozen registration explicitly uses the common convergent real-series domain, including finite endpoint sums.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality holds when either shift is zero. The function clause has no α≤β+1 hypothesis.",
+      "clause": "real-shifts-and-nonpositive-function",
+      "conclusion": "The value of the function Turánian is at most zero.",
+      "definitions": "The Turánian is the product at the two individual shifts minus the product at the baseline and combined shift.",
+      "dependencies": "Theorem 3, second paragraph, plus Conjecture 1. Theorem 3 covers integer shifts and Example 3 uses extra Müntz hypotheses.",
+      "hypotheses": "Positivity, p≥q, (12), and the common domain carry over. Conjecture 1 extends α to arbitrary nonnegative reals.",
+      "nonvacuity": "Take a=(1,1), b=(6), μ=1, α=β=1/2 and x=1. The chain reads 1/6 ≤ 2, and the common convergence condition is 4 > 2.",
+      "quantifiers": "All real μ≥1, α,β≥0 and x≥0 with the stated four sums.",
+      "scope_and_credit": "S. I. Kalmykov and D. B. Karp, arXiv:1611.06724v1 (21 November 2016), §3, Conjecture 1, p. 6, and the second function clause of Theorem 3, p. 5. The pinned TrureTuring function counterexample has p=1, q=12 and belongs to condition (13).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bbc98e28451edd9cd23f8d3f3a5bf11ca2865b102a9b582121edb2c99a5c0abc",
+  "repository": "lean4human/L4H-20261208-100546-247D-KalmykovKarpNonpositiveFunctionTuranian",
+  "reviewer_operation": "site-review-r3MxSz6B2aJDuoAmMdgX55DVbubtsUnfeMUv--9c2aw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "ArXiv v1 §§1 and 3 fix the notation and all four factors. Positivity, p≥q, condition (12), the sign, and the real-shift extension with μ≥1 agree in the published request, frozen manuscript and exact Lean target. The source specifies x≥0 and §1 describes the cut for analytic continuation. The explicit HasSum scope gives exactly the common convergent values of (10), including x=1 when finite, and refrains from assigning values to divergent real series. Theorem 3 with an integer shift and Example 3 with extra hypotheses are partial evidence. The pinned TrureTuring disproof concerns the other branch. No equivalent record was found in the specified public and administrative catalog snapshots and subsequent numbered records.",
+  "source_digest": "9dfefd514cceda4ac00ed8ab838da28846d6c404fe341ef61f6930def8fbc17e",
+  "target_id": "proposition"
+}

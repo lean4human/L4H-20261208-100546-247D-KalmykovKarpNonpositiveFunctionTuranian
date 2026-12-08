@@ -24,6 +24,30 @@
           "value": "这一子问考察在基本对称多项式条件 (12) 下，能否将共同收敛域内正的 Gamma 加权超几何函数的参数平移 Turán 型不等式（等价于对参数的对数凸性）由整数平移推广至任意非负实数平移。"
         }
       },
+      "review": {
+        "boundary_cases": "At x=0 the Gamma product ratio remains. If α=0 or β=0, the Turánian is zero. At p=q=0 all four values equal exp x.",
+        "correspondence": {
+          "conclusion": "The function Turánian is nonpositive.",
+          "correspondence": "The four HasSum witnesses evaluate equation (10) at exactly the four shifts in equation (9). The multiset definition of e retains repeated entries and the j-index covers every consecutive comparison in (12).",
+          "definitions": "Equations (9) and (10) give the four-factor Turánian and its real Gamma series. Lemma 3 gives the elementary symmetric chain (12).",
+          "hypotheses": "Positive entries, p≥q, condition (12), μ≥1, α,β≥0, and x≥0 in the common convergence domain.",
+          "reviewer": "site-review-r3MxSz6B2aJDuoAmMdgX55DVbubtsUnfeMUv--9c2aw",
+          "scope": "Conjecture 1, Theorem 3’s second function clause. The formal coefficient and condition (13) clauses are distinct. The real convergence interpretation is explicit in the frozen source.",
+          "source_statement": "S. I. Kalmykov and D. B. Karp, arXiv:1611.06724v1 (21 November 2016), §3, Conjecture 1, p. 6, and the second function clause of Theorem 3, p. 5."
+        },
+        "dependencies": "Kalmykov–Karp (9)–(12), §1, Theorem 3 and Conjecture 1. Mathlib Gamma, elementary symmetric sums and HasSum.",
+        "domains": "Lengths are naturals, parameters and shifts are real, and all four series converge at the chosen x. For p=q+1 the finite x=1 endpoint is included precisely when Σb−Σa>μ+α+β.",
+        "evidence": {
+          "audit_sha256": "876b7f11cdd28e78a39f87dbf63740f6f5f54601dd03026af00a54cdd37edbd7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bbc98e28451edd9cd23f8d3f3a5bf11ca2865b102a9b582121edb2c99a5c0abc"
+        },
+        "nonvacuity": "Take a=(1,1), b=(6), μ=1, α=β=1/2 and x=1. The chain reads 1/6 ≤ 2, and the common convergence condition is 4 > 2.",
+        "preparer": "site-publication-0559974414dac57cbae7cc3c7574ef3c21a6bd20",
+        "reviewer": "site-review-r3MxSz6B2aJDuoAmMdgX55DVbubtsUnfeMUv--9c2aw",
+        "source_sha256": "9dfefd514cceda4ac00ed8ab838da28846d6c404fe341ef61f6930def8fbc17e",
+        "target_digest": "84aa6d5756447687ead6753acb08e75ae4dc3ff9dcb1c83e0befb4f0fcd594af"
+      },
       "source": {
         "authors": [
           "S. I. Kalmykov",
@@ -35,7 +59,7 @@
         "revision": "0559974414dac57cbae7cc3c7574ef3c21a6bd20",
         "sha256": "9dfefd514cceda4ac00ed8ab838da28846d6c404fe341ef61f6930def8fbc17e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "84aa6d5756447687ead6753acb08e75ae4dc3ff9dcb1c83e0befb4f0fcd594af"
     }
   }
