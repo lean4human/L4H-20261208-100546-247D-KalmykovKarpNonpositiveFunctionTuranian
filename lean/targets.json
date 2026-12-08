@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-100546-247D-KalmykovKarpNonpositiveFunctionTuranian",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $p,q\\in\\mathbb N$ with $p\\ge q$, and let $\\mathbf a=(a_1,\\ldots,a_p)$ and $\\mathbf b=(b_1,\\ldots,b_q)$ have strictly positive real entries. Write $e_k$ for the elementary symmetric polynomial of degree $k$ in the entries of a vector, with $e_0=1$. Assume condition (12):\n$$\n\\frac{e_p(\\mathbf a)}{e_q(\\mathbf b)}\\le\n\\frac{e_{p-1}(\\mathbf a)}{e_{q-1}(\\mathbf b)}\\le\\cdots\\le\n\\frac{e_{p-q+1}(\\mathbf a)}{e_1(\\mathbf b)}\\le e_{p-q}(\\mathbf a).\n$$\nFor $t\\ge 1$, define the function in (10) by its convergent real series\n$$\nf(t;x)=\\sum_{n=0}^{\\infty}\\frac{\\prod_{i=1}^p\\Gamma(a_i+t+n)}{\\prod_{j=1}^q\\Gamma(b_j+t+n)}\\frac{x^n}{n!}.\n$$\nFor every $\\mu\\ge1$, $\\alpha,\\beta\\ge0$ and real $x\\ge0$ at which all four series at $t=\\mu,\\mu+\\alpha,\\mu+\\beta,\\mu+\\alpha+\\beta$ converge, prove the nonpositive function Turánian inequality from (9):\n$$\n\\Delta_f(\\alpha,\\beta;x)=f(\\mu+\\alpha;x)f(\\mu+\\beta;x)-f(\\mu;x)f(\\mu+\\alpha+\\beta;x)\\le0.\n$$\nThis is the function conclusion of the second branch of Theorem 3, extended to real shifts by Conjecture 1.",
+          "title": "Kalmykov–Karp Conjecture 1: Nonpositive Function Turánian for p ≥ q",
+          "value": "Establishing this clause would extend the parameter-shift Turánian inequality, equivalently the log-convexity of the positive Gamma-weighted hypergeometric function in its common convergence domain, from integer shifts to arbitrary nonnegative real shifts under the elementary symmetric condition (12)."
+        },
+        "zh": {
+          "statement": "设 $p,q\\in\\mathbb N$ 且 $p\\ge q$，向量 $\\mathbf a=(a_1,\\ldots,a_p)$ 和 $\\mathbf b=(b_1,\\ldots,b_q)$ 的分量均为严格正实数。记 $e_k$ 为向量分量的 $k$ 次基本对称多项式，约定 $e_0=1$。假设满足条件 (12)：\n$$\n\\frac{e_p(\\mathbf a)}{e_q(\\mathbf b)}\\le\n\\frac{e_{p-1}(\\mathbf a)}{e_{q-1}(\\mathbf b)}\\le\\cdots\\le\n\\frac{e_{p-q+1}(\\mathbf a)}{e_1(\\mathbf b)}\\le e_{p-q}(\\mathbf a).\n$$\n对 $t\\ge1$，以收敛的实级数定义式 (10) 的函数\n$$\nf(t;x)=\\sum_{n=0}^{\\infty}\\frac{\\prod_{i=1}^p\\Gamma(a_i+t+n)}{\\prod_{j=1}^q\\Gamma(b_j+t+n)}\\frac{x^n}{n!}.\n$$\n对任意 $\\mu\\ge1$、$\\alpha,\\beta\\ge0$，以及使 $t=\\mu,\\mu+\\alpha,\\mu+\\beta,\\mu+\\alpha+\\beta$ 四个级数均收敛的实数 $x\\ge0$，证明式 (9) 的非正函数 Turánian 不等式\n$$\n\\Delta_f(\\alpha,\\beta;x)=f(\\mu+\\alpha;x)f(\\mu+\\beta;x)-f(\\mu;x)f(\\mu+\\alpha+\\beta;x)\\le0.\n$$\n这是定理 3 第二分支的函数结论在猜想 1 中对实数平移量的推广。",
+          "title": "Kalmykov–Karp 猜想 1：p≥q 时的非正函数 Turánian",
+          "value": "这一子问考察在基本对称多项式条件 (12) 下，能否将共同收敛域内正的 Gamma 加权超几何函数的参数平移 Turán 型不等式（等价于对参数的对数凸性）由整数平移推广至任意非负实数平移。"
+        }
+      },
+      "source": {
+        "authors": [
+          "S. I. Kalmykov",
+          "D. B. Karp"
+        ],
+        "locator": "arXiv:1611.06724v1, §3, Conjecture 1 (p. 6), Theorem 3 second paragraph (p. 5), function clause under p≥q and (12); equations (9)–(10); §1 (p. 1).",
+        "path": "README.md",
+        "prior_credit": "Kalmykov and Karp proved the integer-shift inequality in Theorem 3 and cited the stronger Müntz-polynomial sufficient condition in Example 3. TrureTuring's FunctionResult.result at 319003fd4fb142c40fd66dcc33ac1295944461b1 refutes the p≤q nonnegative function conclusion under (13) using p=1 and q=12. The complete real-shift nonpositive function target under (12) has no matching solution located in the fixed upstream and catalog audit.",
+        "revision": "0559974414dac57cbae7cc3c7574ef3c21a6bd20",
+        "sha256": "9dfefd514cceda4ac00ed8ab838da28846d6c404fe341ef61f6930def8fbc17e"
+      },
+      "state": "preparing",
+      "target_digest": "84aa6d5756447687ead6753acb08e75ae4dc3ff9dcb1c83e0befb4f0fcd594af"
+    }
+  }
 }
